@@ -19,9 +19,6 @@
             }
         
         body {
-
-             style="text-align: center;">
-            
             background-image: url("image/download.webp");
             background-size: cover;
             background-position: center;
@@ -57,13 +54,17 @@
     <img src="image/RetroP3.png" class="draggable"
          style="left: 250px; top: 200px;">
     <script>
+        let topZ = 1;
         document.querySelectorAll(".draggable").forEach(img => {
             let offsetX, offsetY;
             img.addEventListener("pointerdown", e => {
+                e.preventDefault();
+                img.style.zIndex = ++topZ;
                 offsetX = e.clientX - img.offsetLeft;
                 offsetY = e.clientY - img.offsetTop;
                 img.setPointerCapture(e.pointerId);
             });
+            img.addEventListener("dragstart", e => e.preventDefault());
             img.addEventListener("pointermove", e => {
                 if (!img.hasPointerCapture(e.pointerId)) return;
                 img.style.left = (e.clientX - offsetX) + "px";
