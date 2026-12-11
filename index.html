@@ -53,6 +53,10 @@
          style="left: 300px; top: 200px;">
     <img src="image/RetroP3.png" class="draggable"
          style="left: 250px; top: 200px;">
+    <div class="right-box draggable" style="left: 500px; top: 200px; width: 250px;">
+    <h3>Thanks for joining!</h3>
+    <p>Welcome to T.MO's website. We're glad you're here!</p>
+    </div>
     <script>
         let topZ = 1;
         document.querySelectorAll(".draggable").forEach(img => {
@@ -69,6 +73,7 @@
                 if (!img.hasPointerCapture(e.pointerId)) return;
                 img.style.left = (e.clientX - offsetX) + "px";
                 img.style.top = (e.clientY - offsetY) + "px";
+                
             });
         });
     </script>
