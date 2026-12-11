@@ -42,6 +42,24 @@
             .draggable:active {
             cursor: grabbing;
             }
+            #guy {
+        position: fixed;
+        width: 40px;
+        height: 40px;
+        background: yellow;
+        border: 3px solid black;
+        border-radius: 50% 50% 40% 40%;
+}
+#guy .eye {
+    position: absolute;
+    top: 10px;
+    width: 6px;
+    height: 6px;
+    background: black;
+    border-radius: 50%;
+}
+#guy .left { left: 18px; }
+#guy .right { left: 28px; }
         
     </style>
 </head>
@@ -56,6 +74,10 @@
     <div class="right-box draggable" style="left: 500px; top: 200px; width: 250px;">
     <h3>Thanks for visting!</h3>
     <p>Welcome to T.Morlocks first Github website! This is actually my final project, unfortunately I don't have a partner to work with but thats OK.</p>
+     <div id="guy" class="draggable">
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+    </div>
     </div>
     <script>
         let topZ = 1;
@@ -76,6 +98,35 @@
                 
             });
         });
+        const guy = document.getElementById("guy");
+let x = 0, y = 0, vy = 0, held = false;
+
+guy.addEventListener("pointerdown", () => held = true);
+guy.addEventListener("pointerup", () => {
+    held = false;
+    x = guy.offsetLeft;
+    y = guy.offsetTop;
+    vy = 0;
+});
+
+function run() {
+    const ground = window.innerHeight - guy.offsetHeight - 10;
+    if (!held) {
+        x += 2;
+        if (x > window.innerWidth) x = -50;
+        vy += 0.5;
+        y += vy;
+        if (y >= ground) {
+            y = ground;
+            vy = 0;
+            if (Math.random() < 0.01) vy = -10;
+        }
+        guy.style.left = x + "px";
+        guy.style.top = y + "px";
+    }
+    requestAnimationFrame(run);
+}
+run();
     </script>
 </body>
 </html>
