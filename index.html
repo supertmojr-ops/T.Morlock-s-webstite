@@ -3,17 +3,19 @@
 <html>
 <head>
     <title>T.Morlock's website</title>
-	nav {
-    		background: black;
-    		padding: 10px;
-	}
 
-	nav a {
-    		color: yellow;
-    		margin: 0 10px;
-    		text-decoration: none;
-	}
     <style>
+        nav {
+            background: black;
+            padding: 10px;
+        }
+
+        nav a {
+            color: yellow;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
         .right-box {
             position: absolute;
             right: 40px;
@@ -26,10 +28,9 @@
             padding: 15px;
             text-align: left;
             font-family: Arial;
-            }
-        
+        }
+
         body {
-		
             background-image: url("image/download.webp");
             background-size: cover;
             background-position: center;
@@ -38,50 +39,62 @@
             font-family: Arial;
             text-align: center;
         }
+
         .image {
-             display: block;
+            display: block;
             margin-right: auto;
             width: 250px;
-             }
-            .draggable {
+        }
+
+        .draggable {
             position: absolute;
             width: 150px;
             cursor: grab;
             user-select: none;
             touch-action: none;
-            }
-            .draggable:active {
+        }
+
+        .draggable:active {
             cursor: grabbing;
-            }
-            #guy {
-                position: fixed;
-                width: 60px;
-                height: 60px;
-                background: url("image/guy.png") no-repeat center;
-                background-size: contain;
-                image-rendering: pixelated;
-                }
-        
+        }
+
+        #guy {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            background: url("image/guy.png") no-repeat center;
+            background-size: contain;
+            image-rendering: pixelated;
+        }
+
     </style>
 </head>
+
 <body>
-	<nav>
-    		<a href="index.html">home</a> |
-  		<a href="about.html">bbout</a> |
-  		<a href="projects.html">projects</a>
-		</nav>
+    <nav>
+        <a href="index.html">Home</a> |
+        <a href="about.html">About</a> |
+        <a href="projects.html">Projects</a>
+    </nav>
+
     <h1>Welcome to T.Morlock!</h1>
+
     <img src="image/RetroP2.png" class="draggable"
          style="left: 100px; top: 200px;">
+
     <img src="image/RetroP1.png" class="draggable"
          style="left: 300px; top: 200px;">
+
     <img src="image/RetroP3.png" class="draggable"
          style="left: 250px; top: 200px;">
+
     <div class="right-box draggable" style="left: 500px; top: 200px; width: 250px;">
-    <h3>Thanks for visting!</h3>
-    <p>Welcome to T.Morlocks first Github website! This is actually my final project, unfortunately I don't have a partner to work with but thats OK.</p>
-   </div>
+        <h3>Thanks for visting!</h3>
+        <p>Welcome to T.Morlocks first Github website! This is actually my final project, unfortunately I don't have a partner to work with but thats OK.</p>
+    </div>
+
     <div id="guy" class="draggable"></div>
+
     <script>
         let topZ = 1;
         document.querySelectorAll(".draggable").forEach(img => {
@@ -98,38 +111,39 @@
                 if (!img.hasPointerCapture(e.pointerId)) return;
                 img.style.left = (e.clientX - offsetX) + "px";
                 img.style.top = (e.clientY - offsetY) + "px";
-                
+
             });
         });
+
         const guy = document.getElementById("guy");
-let x = 0, y = 0, vy = 0, held = false;
+        let x = 0, y = 0, vy = 0, held = false;
 
-guy.addEventListener("pointerdown", () => held = true);
-guy.addEventListener("pointerup", () => {
-    held = false;
-    x = guy.offsetLeft;
-    y = guy.offsetTop;
-    vy = 0;
-});
-
-function run() {
-    const ground = window.innerHeight - guy.offsetHeight - 10;
-    if (!held) {
-        x += 2;
-        if (x > window.innerWidth) x = -50;
-        vy += 0.5;
-        y += vy;
-        if (y >= ground) {
-            y = ground;
+        guy.addEventListener("pointerdown", () => held = true);
+        guy.addEventListener("pointerup", () => {
+            held = false;
+            x = guy.offsetLeft;
+            y = guy.offsetTop;
             vy = 0;
-            if (Math.random() < 0.01) vy = -10;
+        });
+
+        function run() {
+            const ground = window.innerHeight - guy.offsetHeight - 10;
+            if (!held) {
+                x += 2;
+                if (x > window.innerWidth) x = -50;
+                vy += 0.5;
+                y += vy;
+                if (y >= ground) {
+                    y = ground;
+                    vy = 0;
+                    if (Math.random() < 0.01) vy = -10;
+                }
+                guy.style.left = x + "px";
+                guy.style.top = y + "px";
+            }
+            requestAnimationFrame(run);
         }
-        guy.style.left = x + "px";
-        guy.style.top = y + "px";
-    }
-    requestAnimationFrame(run);
-}
-run();
+        run();
     </script>
 </body>
 </html>
